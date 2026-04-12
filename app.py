@@ -1,4 +1,5 @@
 from flask import Flask, jsonify, request, render_template
+from flask import send_from_directory
 import sqlite3
 import os
 
@@ -10,6 +11,9 @@ app = Flask(__name__)
 def get_db():
     return sqlite3.connect("gifts.db")
 
+@app.route('/favicon.png')
+def favicon():
+    return send_from_directory('.', 'favicon.png')
 
 @app.route("/")
 def home():
