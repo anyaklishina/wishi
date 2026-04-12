@@ -21,22 +21,10 @@ cursor.executemany("""
 INSERT INTO gifts (name, description, link, image) VALUES (?, ?, ?, ?)
 """, [
     (
-        "AirPods",
-        "Беспроводные наушники Apple",
-        "https://apple.com",
-        "https://via.placeholder.com/300x200"
-    ),
-    (
-        "Книга",
-        "Хочу интересную книгу",
-        "https://ozon.ru",
-        "https://via.placeholder.com/300x200"
-    ),
-    (
-        "LEGO",
-        "Набор LEGO",
-        "https://lego.com",
-        "https://via.placeholder.com/300x200"
+        "Серьги луна в готическом стиле",
+        "лепота",
+        "https://www.wildberries.ru/catalog/314249647/detail.aspx?size=474520846",
+        "https://optim.tildacdn.pub/tild6164-3564-4266-b266-643563336437/-/format/webp/_.png.webp"
     )
 ])
 
