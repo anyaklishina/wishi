@@ -1,5 +1,9 @@
 from flask import Flask, jsonify, request, render_template
 import sqlite3
+import os
+
+if not os.path.exists("gifts.db"):
+    import init_db
 
 app = Flask(__name__)
 
@@ -82,5 +86,8 @@ def unreserve_gift(gift_id):
     return {"success": True}
 
 
+import os
+
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
