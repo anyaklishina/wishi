@@ -19,9 +19,56 @@
     }
 
     h1 {
-      margin: 30px 0 10px;
+      margin: 0;
       text-align: center;
       font-weight: 600;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 30px 10px 10px;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      flex: 0 0 auto;
+      padding: 3px;
+      border: 1px solid #d8c765;
+      border-radius: 8px;
+      background: #fff9c7;
+    }
+
+    .view-toggle__button {
+      min-width: 78px;
+      padding: 7px 10px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #5b5018;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .view-toggle__button:hover {
+      background: #f4e991;
+    }
+
+    .view-toggle__button.is-active {
+      background: #222;
+      color: #fff;
+    }
+
+    .view-toggle__button:focus-visible {
+      outline: 2px solid #222;
+      outline-offset: 2px;
     }
 
     #status {
@@ -38,12 +85,23 @@
       padding: 10px;
     }
 
+    #gifts.view-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
     .empty {
       padding: 20px;
       border-radius: 16px;
       background: #fff2a8;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
       text-align: center;
+    }
+
+    .view-grid .empty {
+      grid-column: 1 / -1;
     }
 
     .card {
@@ -62,18 +120,26 @@
       box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
     }
 
+    .card-media {
+      min-height: 160px;
+      overflow: hidden;
+      background: #ffe38a;
+    }
+
     .card img {
+      display: block;
       width: 100%;
       height: 100%;
-      min-height: 160px;
       object-fit: cover;
+      object-position: center center;
     }
 
     .card-image-placeholder {
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 160px;
+      width: 100%;
+      height: 100%;
       padding: 16px;
       background: linear-gradient(135deg, #ffe38a, #ffd36e);
       color: #7a4c00;
@@ -87,10 +153,34 @@
       padding: 12px;
     }
 
+    .view-grid .card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      margin-bottom: 0;
+    }
+
+    .view-grid .card-media {
+      width: 100%;
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+
+    .view-grid .card img {
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .view-grid .card-content {
+      flex: 1;
+    }
+
     .card h3 {
       margin: 0 0 6px;
       font-size: 18px;
       font-weight: 600;
+      overflow-wrap: anywhere;
     }
 
     .card p {
@@ -131,9 +221,10 @@
     }
 
     .button-link,
-    button {
+    .gift-action {
       flex: 1;
       padding: 7px;
+      border: 0;
       border-radius: 8px;
       text-align: center;
       font-size: 13px;
@@ -151,40 +242,68 @@
       background: #c8f58a;
     }
 
-    button {
-      border: none;
+    .gift-action {
       background: #ffa53f;
       cursor: pointer;
       transition: background 0.15s;
     }
 
-    button:hover {
+    .gift-action:hover {
       background: #ff9620;
     }
 
-    button:disabled {
+    .gift-action:disabled {
       background: #d7ff9d;
       cursor: not-allowed;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
+      .page-header {
+        align-items: stretch;
+        flex-direction: column;
+        padding-top: 24px;
+      }
+
+      .view-toggle {
+        align-self: center;
+      }
+
+      #gifts.view-grid {
+        grid-template-columns: 1fr;
+      }
+
       .card {
         grid-template-columns: 1fr;
       }
 
-      .card img {
-        height: auto;
-        max-height: 320px;
-        object-fit: contain;
-        background: #ffe38a;
+      .view-list .card-media {
+        width: 100%;
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+      }
+
+      .view-list .card img {
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
       }
     }
   </style>
 </head>
 <body>
-  <h1>Анин вишлист🐝</h1>
+  <header class="page-header">
+    <h1>Анин вишлист🐝</h1>
+    <div class="view-toggle" role="group" aria-label="Вид подарков">
+      <button class="view-toggle__button is-active" type="button" data-view="list" aria-pressed="true">
+        Список
+      </button>
+      <button class="view-toggle__button" type="button" data-view="grid" aria-pressed="false">
+        Плитка
+      </button>
+    </div>
+  </header>
   <div id="status"></div>
-  <div id="gifts"></div>
+  <div id="gifts" class="view-list"></div>
 
   <script src="/firebase-config.js"></script>
   <script type="module" src="/app.js"></script>

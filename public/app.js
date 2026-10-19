@@ -13,6 +13,24 @@ import {
 
 const statusNode = document.getElementById("status");
 const giftsNode = document.getElementById("gifts");
+const viewButtons = document.querySelectorAll("[data-view]");
+
+function setView(view) {
+  const nextView = view === "grid" ? "grid" : "list";
+
+  giftsNode.classList.toggle("view-grid", nextView === "grid");
+  giftsNode.classList.toggle("view-list", nextView === "list");
+
+  viewButtons.forEach((button) => {
+    const isActive = button.dataset.view === nextView;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+}
+
+viewButtons.forEach((button) => {
+  button.addEventListener("click", () => setView(button.dataset.view));
+});
 
 function setStatus(message) {
   statusNode.textContent = message;
@@ -140,15 +158,17 @@ function renderGift(gift) {
       : `<input placeholder="Твоё имя" id="name-${gift.id}">`
     : `<p class="reserved">Без бронирования</p>`;
   const actionButtonMarkup = gift.reservable
-    ? `<button>${gift.reserved ? "Снять бронь" : "Забронировать"}</button>`
+    ? `<button class="gift-action">${gift.reserved ? "Снять бронь" : "Забронировать"}</button>`
     : "";
 
   card.innerHTML = `
-    ${
-      gift.image
-        ? `<img src="${gift.image}" alt="${gift.name}">`
-        : `<div class="card-image-placeholder">Картинка скоро появится</div>`
-    }
+    <div class="card-media">
+      ${
+        gift.image
+          ? `<img src="${gift.image}" alt="${gift.name}">`
+          : `<div class="card-image-placeholder">Картинка скоро появится</div>`
+      }
+    </div>
     <div class="card-content">
       <h3>${gift.name}</h3>
       <p>${gift.description}</p>
@@ -161,7 +181,7 @@ function renderGift(gift) {
     </div>
   `;
 
-  const button = card.querySelector("button");
+  const button = card.querySelector(".gift-action");
   if (!button) {
     return card;
   }
