@@ -13,7 +13,8 @@ CREATE TABLE gifts (
     link TEXT,
     image TEXT,
     reserved INTEGER DEFAULT 0,
-    reserved_by TEXT
+    reserved_by TEXT,
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP
 )
 """)
 
